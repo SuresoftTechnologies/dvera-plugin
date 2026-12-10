@@ -47,6 +47,12 @@ claude plugin install dvera@suresofttech
 
 Skills then load as `/dvera:ct-init-project`, `/dvera:ct-test-loop`, and so on. The plugin adds about 620 tokens to every session; each Skill body is read only when that Skill runs.
 
+In OpenCode 2.x, copy each folder under this repository's `skills/` into OpenCode's global
+Skills folder, `~/.config/opencode/skills/` (on Windows, `%USERPROFILE%\.config\opencode\skills\`).
+If `OPENCODE_CONFIG_DIR` is set, use `$OPENCODE_CONFIG_DIR/skills/`; otherwise, if
+`XDG_CONFIG_HOME` is set, use `$XDG_CONFIG_HOME/opencode/skills/`. Skills then load by name,
+such as `ct-init-project`. To add the MCP tools as well, see [MCP tools](#mcp-tools).
+
 Product-backed actions need a deployed CT environment. Without one, a Skill stops at its installation check and shows how to reach product support.
 
 ## Example requests
