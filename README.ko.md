@@ -47,6 +47,12 @@ claude plugin install dvera@suresofttech
 
 설치 후 Skill은 `/dvera:ct-init-project`, `/dvera:ct-test-loop` 형태로 호출됩니다. 플러그인은 세션마다 약 620토큰을 사용하며, 각 Skill 본문은 해당 Skill이 실행될 때만 읽힙니다.
 
+OpenCode 2.x에서는 이 저장소 `skills/` 아래의 폴더를 OpenCode 전역 Skill 폴더
+`~/.config/opencode/skills/`(Windows는 `%USERPROFILE%\.config\opencode\skills\`)에 복사합니다.
+`OPENCODE_CONFIG_DIR`이 설정되어 있으면 `$OPENCODE_CONFIG_DIR/skills/`를, 그렇지 않고
+`XDG_CONFIG_HOME`이 설정되어 있으면 `$XDG_CONFIG_HOME/opencode/skills/`를 사용합니다. 복사 후 Skill은
+`ct-init-project`처럼 이름으로 호출됩니다. MCP 도구도 함께 쓰려면 [MCP 도구](#mcp-도구)를 참고하세요.
+
 제품 연동 동작에는 배포된 CT 환경이 필요합니다. 환경이 없으면 Skill은 설치 확인 단계에서 중단하고 제품 문의 경로를 안내합니다.
 
 ## 요청 예시
