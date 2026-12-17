@@ -53,6 +53,13 @@ If `OPENCODE_CONFIG_DIR` is set, use `$OPENCODE_CONFIG_DIR/skills/`; otherwise, 
 `XDG_CONFIG_HOME` is set, use `$XDG_CONFIG_HOME/opencode/skills/`. Skills then load by name,
 such as `ct-init-project`. To add the MCP tools as well, see [MCP tools](#mcp-tools).
 
+For other coding agents (Codex CLI, Cursor, GitHub Copilot, Gemini CLI and more), the
+[`skills` CLI](https://github.com/vercel-labs/skills) installs the Skills into the agent you choose:
+
+```text
+npx skills add SuresoftTechnologies/dvera-plugin
+```
+
 Product-backed actions need a deployed CT environment. Without one, a Skill stops at its installation check and shows how to reach product support.
 
 ## Example requests
