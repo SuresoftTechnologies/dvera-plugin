@@ -2,8 +2,10 @@
 # belong to the Claude Code plugin, not to this bundle.
 skills/
 .claude-plugin/
+.antigravity-plugin/
 plugin.json
 gemini-extension.json
+assets/
 RELEASING.md
 server.json
 glama.json
