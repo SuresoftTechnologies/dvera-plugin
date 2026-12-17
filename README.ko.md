@@ -53,6 +53,13 @@ OpenCode 2.x에서는 이 저장소 `skills/` 아래의 폴더를 OpenCode 전�
 `XDG_CONFIG_HOME`이 설정되어 있으면 `$XDG_CONFIG_HOME/opencode/skills/`를 사용합니다. 복사 후 Skill은
 `ct-init-project`처럼 이름으로 호출됩니다. MCP 도구도 함께 쓰려면 [MCP 도구](#mcp-도구)를 참고하세요.
 
+다른 코딩 에이전트(Codex CLI, Cursor, GitHub Copilot, Gemini CLI 등)에서는
+[`skills` CLI](https://github.com/vercel-labs/skills)로 원하는 에이전트에 Skill을 설치할 수 있습니다.
+
+```text
+npx skills add SuresoftTechnologies/dvera-plugin
+```
+
 제품 연동 동작에는 배포된 CT 환경이 필요합니다. 환경이 없으면 Skill은 설치 확인 단계에서 중단하고 제품 문의 경로를 안내합니다.
 
 ## 요청 예시
