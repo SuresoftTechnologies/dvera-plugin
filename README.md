@@ -164,6 +164,14 @@ The MCP server in this repository runs entirely on your machine.
 
 The Skills are documentation: they carry no code that runs on your machine.
 
+When an agent follows the Skills, it runs local commands on your machine: the `ct_tool.py`
+CLI and helper scripts that ship with your CT installation, your project's C/C++ compiler (to
+read its default macros), and short Python helpers that write JSON payloads. The Skills read
+your source tree and the CT installation directory, and write session state (`state.json`,
+`compiler_info.json`, temporary JSON files) under the CT workspace and the system temp
+directory. CT may keep a local helper process running between calls; it exits on its own when
+idle. None of this contacts Suresoft Technologies or any third party.
+
 The full policy is in [PRIVACY.md](PRIVACY.md). Questions about data handling in the CT
 product itself go to
 [bizcenter@suresofttech.com](mailto:bizcenter@suresofttech.com).
