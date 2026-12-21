@@ -161,6 +161,13 @@ CT를 기본 경로 밖에 설치했다면 `CT_HOME`을 설정해 주세요. 어
 
 Skill은 문서이며, 사용자 PC에서 실행되는 코드를 포함하지 않습니다.
 
+다만 에이전트가 Skill을 따르면 사용자 PC에서 로컬 명령을 실행합니다. CT 설치본에 포함된
+`ct_tool.py` CLI와 보조 스크립트, 프로젝트의 C/C++ 컴파일러(기본 매크로 확인용), JSON 입력을 만드는
+짧은 Python 명령입니다. Skill은 소스 트리와 CT 설치 디렉터리를 읽고, 세션 상태(`state.json`,
+`compiler_info.json`, 임시 JSON 파일)를 CT 워크스페이스와 시스템 임시 디렉터리에 씁니다. CT는 호출
+사이에 로컬 보조 프로세스를 띄워 둘 수 있으며, 이 프로세스는 유휴 상태가 되면 스스로 종료됩니다. 이
+과정에서 Suresoft Technologies나 제3자에게 연결하지 않습니다.
+
 전문은 [PRIVACY.md](PRIVACY.md)에 있습니다. CT 제품 자체의 데이터 처리에 대한 문의는
 [bizcenter@suresofttech.com](mailto:bizcenter@suresofttech.com)으로 주세요.
 
