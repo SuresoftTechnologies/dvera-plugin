@@ -2,7 +2,7 @@
 
 > 이 문서는 [README.md](README.md)의 한국어 번역입니다. 두 문서의 내용이 다를 경우 영문판이 기준입니다.
 
-DVERA(Dynamic Verification Agent)는 Claude Code, Codex CLI, Cursor, GitHub Copilot 등의 코딩 에이전트 안에서 CT C/C++ 검증 작업을 연결합니다. 소스 코드·요구사항·빌드 정보·변경 이력·기존 테스트 자산의 작업 맥락을 바탕으로 CT 검증 작업을 준비하고 요청합니다.
+DVERA(Dynamic Verification Agent)는 Claude Code, Codex CLI, Cursor, GitHub Copilot 등의 코딩 에이전트([전체 목록](#지원-코딩-에이전트)) 안에서 CT C/C++ 검증 작업을 연결합니다. 소스 코드·요구사항·빌드 정보·변경 이력·기존 테스트 자산의 작업 맥락을 바탕으로 CT 검증 작업을 준비하고 요청합니다.
 
 CT(Controller Tester)는 미션 크리티컬 C/C++ 소프트웨어를 위한 단위·통합·코드 기반 테스트 자동화 솔루션입니다. 테스트 환경 구성, 테스트 설계·생성, 실행, 코드 커버리지 분석, 보고, 추적성 관리를 하나의 작업 흐름으로 연결합니다.
 
@@ -137,6 +137,21 @@ CT를 기본 경로 밖에 설치했다면 `CT_HOME`을 설정해 주세요. 어
 안전합니다. 서버는 어느 쪽이든 정상적으로 시작하며, CT가 없으면 `dvera_check_environment`
 도구 하나만 제공합니다. 이 도구는 무엇이 없고 무엇을 하면 되는지 알려주며, CT가 있을 때도
 그대로 있습니다. 검증 도구가 목록에 보이지 않으면 먼저 실행해 보세요.
+
+## 지원 코딩 에이전트
+
+[CT 2026.06 사용자 가이드](https://www.manula.com/manuals/codescroll/controller-tester-user-guides/2026.06/ko/topic/dvera)에 DVERA 지원 코딩 에이전트로 다음이 실려 있습니다.
+
+| 코딩 에이전트 | 비고 |
+|---|---|
+| Claude Code | |
+| Codex CLI | |
+| Cursor | v2.4 이상 |
+| Gemini CLI | |
+| GitHub Copilot | |
+| Windsurf | |
+
+2026년 6월 기준 목록입니다. 각 에이전트의 구독·라이선스 조건은 해당 제공사가 정합니다. 에이전트별 Skill 설치 방법은 [설치](#설치)를 참고하세요.
 
 ## 제품 기반 검증 요구사항
 
