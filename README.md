@@ -164,6 +164,30 @@ The list is current as of June 2026. Each agent's subscription and licensing ter
 
 For a product demo, purchase, or deployment consultation, contact [bizcenter@suresofttech.com](mailto:bizcenter@suresofttech.com).
 
+## Run CT from the command line and CI
+
+CT includes a command-line tool, `csc` (`csc.exe` on Windows), that a CI job or a coding agent can call
+directly. The commands below come from the public CT 2026.06 manual; `csc --help` lists every command.
+
+```sh
+# Create a project, analyze, generate and run tests, and generate reports as configured in CLI.ini
+csc.exe -e -w "<workspace path>" --ini -O "<CLI.ini file path>"
+
+# Run the configured operations of an existing project
+csc.exe -e -w "<workspace path>" -p "<project name>"
+
+# Export analysis results (control flow graphs, metric reports) of a project
+csc.exe -r -w "<workspace path>" -p "<project name>" -o "<output path>" --cfg --metric
+```
+
+- Create a default CLI.ini in CT with [Project] > [Generate command line interface INI file]
+  ([Create Projects and Execute Tests with CLI](https://www.manula.com/manuals/codescroll/controller-tester/2026.06/en/topic/cli-project-execution)).
+- More CLI pages: [Export Analysis Information and VPES Data with CLI](https://www.manula.com/manuals/codescroll/controller-tester/2026.06/en/topic/cli-export-vpes),
+  [Configure Environment with CLI](https://www.manula.com/manuals/codescroll/controller-tester/2026.06/en/topic/preferences-cli), [Automation (CI/CD)](https://www.manula.com/manuals/codescroll/controller-tester/2026.06/en/topic/ci-cd).
+- Jenkins: the CT Jenkins plugin adds a CT test execution build step
+  ([CT Jenkins plugin Usage Guide](https://www.manula.com/manuals/codescroll/controller-tester-user-guides/2026.06/en/topic/jenkins-plugin)). The user guides cover Windows and Linux CT
+  with Windows and Linux Jenkins, for example [Connect Linux CT 2026.06 to Linux Jenkins](https://www.manula.com/manuals/codescroll/controller-tester-user-guides/2026.06/en/topic/linux-ct-linux-jenkins).
+
 ## Privacy Policy
 
 The MCP server in this repository runs entirely on your machine.

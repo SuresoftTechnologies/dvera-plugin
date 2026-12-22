@@ -162,6 +162,30 @@ CT를 기본 경로 밖에 설치했다면 `CT_HOME`을 설정해 주세요. 어
 
 제품 데모, 구매 또는 구축 상담은 [bizcenter@suresofttech.com](mailto:bizcenter@suresofttech.com)으로 문의해 주세요.
 
+## 명령행과 CI에서 CT 실행
+
+CT에는 CI 작업이나 코딩 에이전트가 바로 호출할 수 있는 명령행 도구 `csc`(Windows는 `csc.exe`)가 들어 있습니다.
+아래 명령은 공개된 CT 2026.06 설명서에 있는 것이며, 전체 명령은 `csc --help`로 볼 수 있습니다.
+
+```sh
+# CLI.ini 설정대로 프로젝트 생성, 분석, 테스트 생성·실행, 보고서 생성
+csc.exe -e -w "<워크스페이스 경로>" --ini -O "<CLI.ini 파일 경로>"
+
+# 기존 프로젝트에 설정된 작업 실행
+csc.exe -e -w "<워크스페이스 경로>" -p "<프로젝트 이름>"
+
+# 프로젝트 분석 정보(제어 흐름 그래프, 메트릭 보고서) 내보내기
+csc.exe -r -w "<워크스페이스 경로>" -p "<프로젝트 이름>" -o "<내보낼 경로>" --cfg --metric
+```
+
+- 기본 CLI.ini는 CT의 [Project] > [Generate command line interface INI file]로 만듭니다
+  ([Create Projects and Execute Tests with CLI](https://www.manula.com/manuals/codescroll/controller-tester/2026.06/en/topic/cli-project-execution)).
+- 다른 CLI 설명: [Export Analysis Information and VPES Data with CLI](https://www.manula.com/manuals/codescroll/controller-tester/2026.06/en/topic/cli-export-vpes),
+  [Configure Environment with CLI](https://www.manula.com/manuals/codescroll/controller-tester/2026.06/en/topic/preferences-cli), [Automation (CI/CD)](https://www.manula.com/manuals/codescroll/controller-tester/2026.06/en/topic/ci-cd).
+- Jenkins: CT Jenkins plugin이 CT 테스트 실행 빌드 단계를 추가합니다
+  ([CT Jenkins plugin 사용 가이드](https://www.manula.com/manuals/codescroll/controller-tester-user-guides/2026.06/ko/topic/jenkins-plugin)). 사용자 가이드에 Windows·Linux CT와
+  Windows·Linux Jenkins 조합별 연결 방법이 있습니다(예: [Linux CT 2026.06를 Linux 환경의 Jenkins와 연결하기](https://www.manula.com/manuals/codescroll/controller-tester-user-guides/2026.06/ko/topic/linux-ct-linux-jenkins)).
+
 ## 개인정보 처리방침
 
 이 저장소의 MCP 서버는 전적으로 사용자 PC에서 동작합니다.
