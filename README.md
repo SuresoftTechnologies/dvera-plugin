@@ -2,7 +2,7 @@
 
 > 한국어: [README.ko.md](README.ko.md)
 
-DVERA (Dynamic Verification Agent) brings CT C/C++ verification work into coding agents such as Claude Code, Codex CLI, Cursor, and GitHub Copilot. It uses the working context of source code, requirements, build information, source changes, and existing test assets to prepare and request CT verification work.
+DVERA (Dynamic Verification Agent) brings CT C/C++ verification work into coding agents such as Claude Code, Codex CLI, Cursor, and GitHub Copilot (full list in [Supported coding agents](#supported-coding-agents)). It uses the working context of source code, requirements, build information, source changes, and existing test assets to prepare and request CT verification work.
 
 CT (Controller Tester) is a test automation solution for unit, integration, and code-based testing of mission-critical C/C++ software. It brings together test-environment setup, test design and generation, execution, code-coverage analysis, reporting, and traceability management.
 
@@ -139,6 +139,21 @@ Set `CT_HOME` if CT is installed outside the default location. The server is saf
 configured on any machine: it starts either way, and without CT it offers a single tool,
 `dvera_check_environment`, which reports what is missing and what to do about it. That tool
 is also there when CT is - run it first whenever the verification tools do not appear.
+
+## Supported coding agents
+
+The [CT 2026.06 user guide](https://www.manula.com/manuals/codescroll/controller-tester-user-guides/2026.06/en/topic/dvera) lists these coding agents as supported by DVERA:
+
+| Coding agent | Notes |
+|---|---|
+| Claude Code | |
+| Codex CLI | |
+| Cursor | v2.4 and later |
+| Gemini CLI | |
+| GitHub Copilot | |
+| Windsurf | |
+
+The list is current as of June 2026. Each agent's subscription and licensing terms are set by its provider. See [Install](#install) for how to add the Skills to each agent.
 
 ## Requirements for product-backed verification
 
