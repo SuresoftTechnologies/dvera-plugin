@@ -36,7 +36,7 @@ import threading
 # Versions this server implements. The newest is offered when a client asks
 # for something outside the list.
 SUPPORTED_PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
-SERVER_INFO = {"name": "dvera-mcp", "version": "0.1.5"}
+SERVER_INFO = {"name": "dvera-mcp", "version": "0.1.6"}
 CALL_TIMEOUT_SEC = 900  # ct_tool.py's own default for the tool itself is 600
 
 NO_CT_MESSAGE = (
@@ -101,7 +101,9 @@ def find_bundle(home):
     identifier: the identifier is an internal detail, while the tool's path is
     the documented way in.
     """
-    hits = glob.glob(os.path.join(home, "plugins", "*", "scripts", "ct_tool.py"))
+    # The install path is a literal, not a pattern: it may contain "[" or "]".
+    hits = glob.glob(os.path.join(glob.escape(home), "plugins", "*",
+                                  "scripts", "ct_tool.py"))
     bundles = [os.path.dirname(os.path.dirname(h)) for h in hits]
     return max(bundles, key=_version_key) if bundles else None
 
@@ -456,6 +458,14 @@ def negotiate_protocol(requested):
     return SUPPORTED_PROTOCOLS[0]
 
 
+def is_request_id(value):
+    """True for an id this server can track: a string or an integer.
+
+    ``bool`` is an int subclass, and ``True`` would compare equal to id 1.
+    """
+    return isinstance(value, (str, int)) and not isinstance(value, bool)
+
+
 def serve(tools, runtime, note=None):
     if note:
         print("dvera-mcp: %s" % note, file=sys.stderr, flush=True)
@@ -500,6 +510,19 @@ def serve(tools, runtime, note=None):
             outstanding.add(rid)
         pending.put((rid, name, params))
 
+    def start(rid):
+        """Claim this request for running; False when it was cancelled first.
+
+        Checking and claiming are one step under the lock. Apart, a
+        cancellation landing between them would find nothing in flight, skip
+        CT, and leave the call it was meant to stop running to the end.
+        """
+        with abandoned_lock:
+            if rid in abandoned:
+                return False
+            in_flight["rid"] = rid
+            return True
+
     def give_up(rid):
         """True when the client cancelled this request."""
         with abandoned_lock:
@@ -517,17 +540,17 @@ def serve(tools, runtime, note=None):
             if item is None:  # sentinel: client is gone
                 return
             rid, name, params = item
-            if give_up(rid):
+            if not start(rid):
                 settled(rid)
                 if closing.is_set():
                     return
                 continue
-            in_flight["rid"] = rid
             try:
                 text, is_error = call_tool(runtime, name, params.get("arguments"))
             except Exception as exc:  # noqa: BLE001 - the worker must not die
                 text, is_error = ("calling %s failed: %s" % (name, exc), True)
-            in_flight["rid"] = None
+            with abandoned_lock:
+                in_flight["rid"] = None
             if not give_up(rid):
                 result(rid, {"content": [{"type": "text", "text": text}],
                              "isError": is_error})
@@ -549,13 +572,14 @@ def serve(tools, runtime, note=None):
         A call still waiting in the queue is marked and never started. Only a
         call already running has to be taken up with CT itself.
         """
-        if rid is None:
+        if not is_request_id(rid):
             return
         with abandoned_lock:
             if rid not in outstanding:
                 return  # already answered, or never this server's to run
             abandoned.add(rid)
-        if rid != in_flight["rid"]:
+            running = in_flight["rid"] == rid
+        if not running:
             return
         try:
             subprocess.run([runtime["python"], runtime["ct_tool"], "cancel"],
@@ -601,9 +625,15 @@ def _read_loop(stream, tools, ct_ready, builtin,
         method = req.get("method")
         if "id" not in req:  # notification - never answered
             if method == "notifications/cancelled" and cancel is not None:
-                cancel((req.get("params") or {}).get("requestId"))
+                params = req.get("params")
+                if isinstance(params, dict):
+                    cancel(params.get("requestId"))
             continue
         rid = req.get("id")
+        if not is_request_id(rid):
+            error(None, -32600,
+                  "Invalid Request: 'id' must be a string or an integer")
+            continue
         if not isinstance(method, str):
             error(rid, -32600, "Invalid Request: 'method' must be a string")
             continue

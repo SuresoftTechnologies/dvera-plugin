@@ -3,7 +3,7 @@
 This policy covers the DVERA plugin and the DVERA MCP server in this repository. It does
 not cover CT itself, which is a separate Suresoft Technologies product with its own terms.
 
-Last updated: 2026-09-10
+Last updated: 2026-12-23
 
 ## What is collected
 
@@ -37,7 +37,10 @@ request came from DVERA or from the CT IDE.
 
 ## What leaves your machine
 
-The server sends nothing. **Your MCP client does.**
+The server itself sends nothing. Your MCP client does, and CT does when AI test generation is
+used.
+
+### Your MCP client
 
 When you use these tools, the client sends CT's responses to the AI model behind it so the
 model can act on them. Depending on the tools you invoke, those responses may include
@@ -47,6 +50,20 @@ That transfer is between you and your AI provider and is governed by their priva
 for Claude, Anthropic's. Suresoft Technologies is not a party to it and does not receive
 that data. Review your provider's terms before running these tools on code you may not
 disclose.
+
+### CT's AI test generation
+
+The `ct_ai_generate_test` tool, and the `ct-test-loop` and `ct-req-to-test` Skills that call it,
+make CT send a request to the AI service configured in CT's [ALIRA AI] preferences: LiteLLM,
+OpenAI, Azure OpenAI, Anthropic, or Google. You or your administrator choose that service; this
+software neither provides nor selects it. It can run on another machine in your network or be a
+third-party cloud service.
+
+The request contains the target function's source code and related declarations (types, global
+variables, called functions), the test specifications you approved, and, while the tests are
+corrected and improved, the generated test code, compiler messages, and coverage results. The service's own terms and privacy policy apply to that data.
+The Skills tell you this and ask for your agreement before the first use. If no AI service is
+configured, CT reports an error and generates nothing.
 
 ## Third parties
 
