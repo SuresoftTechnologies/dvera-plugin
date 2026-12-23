@@ -176,8 +176,9 @@ csc.exe -e -w "<workspace path>" --ini -O "<CLI.ini file path>"
 # Run the configured operations of an existing project
 csc.exe -e -w "<workspace path>" -p "<project name>"
 
-# Export analysis results (control flow graphs, metric reports) of a project
-csc.exe -r -w "<workspace path>" -p "<project name>" -o "<output path>" --cfg --metric
+# Export the project execution report to an output folder
+csc.exe -r -w "<workspace path>" -p "<project name>" -o "<output path>"
+# Optional: add --cfg (control flow graph images) and --metric (metric report) to the command above
 ```
 
 - Create a default CLI.ini in CT with [Project] > [Generate command line interface INI file]
