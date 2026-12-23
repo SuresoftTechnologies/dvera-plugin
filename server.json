@@ -12,7 +12,7 @@
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/SuresoftTechnologies/dvera-plugin/releases/download/v0.1.6/dvera-mcp.mcpb",
-      "fileSha256": "dfeea9883bb4e3d66ee7c7d939018b26da55fc912210ed5f0c09670ea8e37f8b",
+      "fileSha256": "722829c83998d83b1e5028c6203bfafa6540791ea6f34bbebf066548f0150f7d",
       "transport": {
         "type": "stdio"
       }
