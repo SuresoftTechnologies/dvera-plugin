@@ -1,6 +1,6 @@
 {
   "name": "dvera",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "DVERA Skills connect coding agents to CT for C/C++ unit and integration verification in functional-safety projects. CT is installed separately.",
   "author": {
     "name": "Suresoft Technologies",
