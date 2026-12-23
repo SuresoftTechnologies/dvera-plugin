@@ -1,6 +1,6 @@
 ---
 name: ct-regression
-description: Use after a code change to rerun existing tests and report regression status (new failures and coverage deltas).
+description: Use when the user asks to rerun CT (Controller Tester) tests after a C/C++ code change and report regression status (new failures and coverage deltas) for a CT project.
 ---
 
 # /ct-regression — Regression Testing After Code Changes
@@ -61,7 +61,7 @@ baseline = {
 
 ### Step 2: Rerun tests
 
-Rerun tests after the code change.
+Rerun tests after the code change. Ask for confirmation before rerunning all registered CT tests.
 
 ```
 ct_execute_test {
