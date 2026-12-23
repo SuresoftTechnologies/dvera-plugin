@@ -64,15 +64,15 @@ Product-backed actions need a deployed CT environment. Without one, a Skill stop
 
 ## Example requests
 
-Trigger examples from the CT user guide. Responses can vary with the AI model and conversation context; if the result differs from what you expect, rephrase the request with more detail and retry.
+Examples based on the CT user guide. Naming CT in the request helps the agent pick these Skills. Responses can vary with the AI model and conversation context; if the result differs from what you expect, rephrase the request with more detail and retry.
 
 | Request | Skill |
 |---|---|
 | `Create a CT project and start verification.` | `ct-init-project` |
 | `Run tests in CT.` | `ct-init-project` |
-| `Generate tests for the calculate_checksum function.` | `ct-test-loop` |
-| `Find functions without tests and generate tests for them.` | `ct-test-loop` |
-| `Run regression tests.` | `ct-regression` |
+| `Generate CT tests for the calculate_checksum function.` | `ct-test-loop` |
+| `Find functions without tests in the CT project and generate tests for them.` | `ct-test-loop` |
+| `Rerun the CT tests and report regressions.` | `ct-regression` |
 | `Open CT.` | `ct-open` |
 
 ## Skills
@@ -122,8 +122,8 @@ For a product demo, purchase, or deployment consultation, contact [bizcenter@sur
 
 The optional MCP server in the [full source repository](https://github.com/SuresoftTechnologies/dvera-plugin/tree/main) runs entirely on your machine. It is not included in this Claude directory package.
 
-- It sends nothing to Suresoft Technologies or to any third party. There is no telemetry,
-  no analytics, and no network call of its own.
+- It makes no network call of its own and has no telemetry or analytics. CT can send data to an
+  AI service when AI test generation is used; see below.
 - Tool arguments are passed to the CT installation on the same machine, and CT's response is
   returned to your MCP client. Nothing is written outside CT's own workspace.
 - It stores no credentials and reads no files beyond the CT installation directory and the
@@ -136,6 +136,29 @@ to call the separately installed CT. When your agent reads CT output, it may sen
 paths, function names, source code excerpts, test results, and coverage data to its AI
 provider under that provider's terms and privacy policy. The Skills package does not send
 this data to Suresoft Technologies.
+
+When an agent follows the Skills, it runs local commands on your machine: the `ct_tool.py`
+CLI and helper scripts that ship with your CT installation, your project's C/C++ compiler (to
+read its default macros), and short Python helpers that write JSON payloads. The Skills read
+your source tree and the CT installation directory, and write session state (`state.json`,
+`compiler_info.json`, temporary JSON files) under the CT workspace and the system temp
+directory. CT may keep a local helper process running between calls; it exits on its own when
+idle.
+
+**AI test generation sends source code to the AI service configured in CT.** `ct-test-loop` and
+`ct-req-to-test` use CT's AI test generation, as does the `ct_ai_generate_test` tool of the
+separately installed MCP server.
+
+- **Who runs it:** the service you or your administrator chose in CT's [ALIRA AI] preferences -
+  LiteLLM, OpenAI, Azure OpenAI, Anthropic, or Google. This plugin neither provides nor selects it.
+- **Where it runs:** wherever that service is. It can be on another machine in your network, for
+  example a LiteLLM gateway, or a third-party cloud service.
+- **What is sent:** the target function's source code and related declarations (types, global
+  variables, called functions), the test specifications you approved, and, while the tests are
+  corrected and improved, the generated test code, compiler messages, and coverage results.
+
+The Skills tell you this and ask before the first use. The coding agent you use sends its own
+conversation to its AI provider, as described in [PRIVACY.md](PRIVACY.md).
 
 The full policy is in [PRIVACY.md](PRIVACY.md). Questions about data handling in the CT
 product itself go to
