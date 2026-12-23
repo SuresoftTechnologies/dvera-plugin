@@ -31,30 +31,13 @@ DVERA가 CT의 검증 결과를 대체하지는 않습니다. 코딩 에이전�
 
 ## Claude 플러그인 디렉터리 배포본
 
-이 Claude 플러그인 디렉터리 배포본에는 DVERA Skills가 포함됩니다. CT 실행 환경과 선택 사항인 로컬 MCP
-서버는 포함하지 않습니다. 제품 기반 동작에는 별도로 설치된 CT 환경과 유효한 CT 라이선스가 필요합니다.
-
-[전체 소스 저장소](https://github.com/SuresoftTechnologies/dvera-plugin/tree/main)에서 선택 사항인
-로컬 MCP 서버와 MCP 번들 배포본도 제공합니다.
+이 패키지에는 DVERA Skills만 들어 있습니다. Skills는 Markdown 지침이며 프로그램·훅·서버는 포함하지 않습니다.
+Skills는 CT 설치본에 포함된 명령줄 도구(`ct_tool.py`)를 실행합니다. Skill에 나오는 `ct_analyze` 같은 이름은
+이 도구의 동작 이름입니다. 제품 연동 동작에는 별도로 설치된 CT 환경과 유효한 CT 라이선스가 필요합니다.
 
 ## 설치
 
-Skills 전용 패키지는 Claude 플러그인 디렉터리에서 DVERA를 설치해 사용합니다.
-아래 수동 설치 명령은 선택 사항인 로컬 MCP 서버 소스도 포함한 `main`의 전체 저장소를 설치합니다.
-
-전체 소스 저장소에서 수동으로 설치하려면 Claude Code에서 실행합니다:
-
-```text
-/plugin marketplace add SuresoftTechnologies/dvera-plugin
-/plugin install dvera@suresofttech
-```
-
-터미널에서:
-
-```text
-claude plugin marketplace add SuresoftTechnologies/dvera-plugin
-claude plugin install dvera@suresofttech
-```
+Claude 플러그인 디렉터리에서 DVERA를 설치합니다.
 
 설치 후 Skill은 `/dvera:ct-init-project`, `/dvera:ct-test-loop` 형태로 호출됩니다. 플러그인은 세션마다 약 620토큰을 사용하며, 각 Skill 본문은 해당 Skill이 실행될 때만 읽힙니다.
 
@@ -100,13 +83,6 @@ DVERA는 CT와 DVERA가 구축된 환경에서 사용합니다. 이 Claude 플�
 
 구축 전에는 이 저장소의 작업 흐름을 검토할 수 있지만, CT 동작이 필요한 Skill은 설치 확인에서 중단합니다. CT 분석·실행·커버리지 측정·보고가 수행됐다고 주장하지 않습니다.
 
-## 선택 사항인 로컬 MCP 연결
-
-로컬 MCP 서버는 이 Claude 플러그인 디렉터리 패키지와 별도로 배포합니다.
-서버를 연결하면 대화 중에 CT 프로젝트 생성, 분석 실행, 테스트 생성과 실행, 커버리지 확인을 수행할 수 있습니다.
-[전체 저장소의 MCP 설정 안내(영문)](https://github.com/SuresoftTechnologies/dvera-plugin/blob/main/README.md#mcp-tools)에
-따라 연결할 수 있습니다. MCP 서버에도 로컬 CT 설치와 유효한 CT 라이선스가 필요합니다.
-
 ## 제품 기반 검증 요구사항
 
 - CT 2026.06 이상
@@ -117,16 +93,6 @@ DVERA는 CT와 DVERA가 구축된 환경에서 사용합니다. 이 Claude 플�
 제품 데모, 구매 또는 구축 상담은 [bizcenter@suresofttech.com](mailto:bizcenter@suresofttech.com)으로 문의해 주세요.
 
 ## 개인정보 처리방침
-
-[전체 소스 저장소](https://github.com/SuresoftTechnologies/dvera-plugin/tree/main)의 선택 사항인 MCP 서버는 전적으로 사용자 PC에서 동작합니다. 이 Claude 플러그인 디렉터리 패키지에는 포함하지 않습니다.
-
-- 자체 네트워크 호출·텔레메트리·분석이 없습니다. 다만 AI 테스트 생성을 쓰면 CT가 AI 서비스로 데이터를
-  보낼 수 있습니다. 아래 설명을 참고하세요.
-- 도구 인자는 같은 PC에 설치된 CT로 전달되고, CT의 응답이 MCP 클라이언트로 돌아갑니다. CT 자체
-  워크스페이스 밖에는 아무것도 기록하지 않습니다.
-- 자격증명을 저장하지 않으며, CT 설치 디렉터리와 도구 호출이 지정한 경로 외의 파일을 읽지 않습니다.
-- CT가 자체적으로 남기는 것(워크스페이스, 분석 산출물, 보고서)은 이 저장소가 아니라 CT 제품의 데이터
-  처리 방침을 따릅니다.
 
 Skills는 별도 프로그램을 포함하지 않는 Markdown 지침입니다. 에이전트가 별도로 설치된 CT를
 호출하도록 안내합니다. 에이전트가 CT 출력을 읽으면 소스 경로, 함수명, 소스 코드 일부, 테스트
@@ -140,8 +106,8 @@ Skills는 별도 프로그램을 포함하지 않는 Markdown 지침입니다. �
 `compiler_info.json`, 임시 JSON 파일)를 CT 워크스페이스와 시스템 임시 디렉터리에 씁니다. CT는 호출
 사이에 로컬 보조 프로세스를 띄워 둘 수 있으며, 이 프로세스는 유휴 상태가 되면 스스로 종료됩니다.
 
-**AI 테스트 생성은 CT에 설정된 AI 서비스로 소스 코드를 보냅니다.** `ct-test-loop`와 `ct-req-to-test`,
-별도로 설치하는 MCP 서버의 `ct_ai_generate_test` 도구가 CT의 AI 테스트 생성 기능을 사용합니다.
+**AI 테스트 생성은 CT에 설정된 AI 서비스로 소스 코드를 보냅니다.** `ct-test-loop`와 `ct-req-to-test`가
+CT의 AI 테스트 생성 기능을 사용합니다.
 
 - **운영 주체:** 사용자나 관리자가 CT의 [ALIRA AI] 환경 설정에서 고른 서비스(LiteLLM, OpenAI, Azure
   OpenAI, Anthropic, Google)입니다. 이 플러그인이 서비스를 제공하거나 고르지 않습니다.
@@ -158,6 +124,6 @@ Skill은 처음 사용하기 전에 이 내용을 알리고 동의를 구합니�
 
 ## 라이선스 및 상표
 
-이 저장소는 [MIT 라이선스](LICENSE)를 따릅니다. 라이선스는 이 저장소의 전부 — 문서, Skill 파일, MCP 서버 소스 — 에 적용됩니다. CT 자체에는 적용되지 않습니다. CT와 DVERA는 Suresoft Technologies의 제품이며, 이 저장소의 라이선스로 제품 기능이나 제품 라이선스가 제공되지는 않습니다.
+이 저장소는 [MIT 라이선스](LICENSE)를 따릅니다. 이 패키지에서 라이선스는 문서와 Skill 파일에 적용됩니다. CT 자체에는 적용되지 않습니다. CT와 DVERA는 Suresoft Technologies의 제품이며, 이 저장소의 라이선스로 제품 기능이나 제품 라이선스가 제공되지는 않습니다.
 
 GoogleTest는 Google LLC의 상표입니다. 이 저장소는 Google과 제휴 관계에 있지 않으며 Google의 후원이나 승인을 받지 않았습니다. 그 밖의 제품명은 각 소유자의 상표일 수 있습니다.

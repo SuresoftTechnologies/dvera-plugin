@@ -31,32 +31,14 @@ The Skills in this repository document that product-connected workflow. They are
 
 ## Claude directory package
 
-This Claude directory distribution contains DVERA Skills. It does not bundle the CT
-runtime or the optional local MCP server. Product-backed actions require a separately
-installed CT environment and a valid CT license.
-
-The [full source repository](https://github.com/SuresoftTechnologies/dvera-plugin/tree/main)
-also provides the optional local MCP server and the MCP Bundle distribution.
+This package contains the DVERA Skills only: Markdown instructions, with no programs, hooks, or
+servers. The Skills run the command-line tool (`ct_tool.py`) that ships with your CT installation.
+Names such as `ct_analyze` in the Skills are operations of that tool. Product-backed actions
+require a separately installed CT environment and a valid CT license.
 
 ## Install
 
-Install DVERA from Claude's plugin directory to use this Skills-only package.
-The manual commands below install the full repository from `main`, which also includes
-the optional local MCP server source.
-
-For manual installation from the full source repository, in Claude Code:
-
-```text
-/plugin marketplace add SuresoftTechnologies/dvera-plugin
-/plugin install dvera@suresofttech
-```
-
-Or from a terminal:
-
-```text
-claude plugin marketplace add SuresoftTechnologies/dvera-plugin
-claude plugin install dvera@suresofttech
-```
+Install DVERA from Claude's plugin directory.
 
 Skills then load as `/dvera:ct-init-project`, `/dvera:ct-test-loop`, and so on. The plugin adds about 620 tokens to every session; each Skill body is read only when that Skill runs.
 
@@ -102,13 +84,6 @@ DVERA works with a deployed CT and DVERA environment. This Claude directory dist
 
 Without the deployed environment, users can inspect this repository's documented workflow, but a Skill that needs CT actions stops at its installation check. It must not claim that CT analysis, execution, coverage measurement, or reporting has occurred.
 
-## Optional local MCP connection
-
-The local MCP server is distributed separately from this Claude directory package.
-When connected to a local CT installation, it supports project creation, analysis, test generation and execution, and coverage queries from your agent.
-Use the [full repository's MCP setup instructions](https://github.com/SuresoftTechnologies/dvera-plugin/blob/main/README.md#mcp-tools)
-to configure it. The MCP server still requires a local CT installation and a valid CT license.
-
 ## Requirements for product-backed verification
 
 - CT 2026.06 or later
@@ -119,17 +94,6 @@ to configure it. The MCP server still requires a local CT installation and a val
 For a product demo, purchase, or deployment consultation, contact [bizcenter@suresofttech.com](mailto:bizcenter@suresofttech.com).
 
 ## Privacy Policy
-
-The optional MCP server in the [full source repository](https://github.com/SuresoftTechnologies/dvera-plugin/tree/main) runs entirely on your machine. It is not included in this Claude directory package.
-
-- It makes no network call of its own and has no telemetry or analytics. CT can send data to an
-  AI service when AI test generation is used; see below.
-- Tool arguments are passed to the CT installation on the same machine, and CT's response is
-  returned to your MCP client. Nothing is written outside CT's own workspace.
-- It stores no credentials and reads no files beyond the CT installation directory and the
-  paths a tool call names.
-- Anything CT itself records - workspaces, analysis output, reports - is governed by CT's own
-  handling of that data, not by this repository.
 
 The Skills are Markdown instructions with no bundled programs; they direct your agent
 to call the separately installed CT. When your agent reads CT output, it may send source
@@ -146,8 +110,7 @@ directory. CT may keep a local helper process running between calls; it exits on
 idle.
 
 **AI test generation sends source code to the AI service configured in CT.** `ct-test-loop` and
-`ct-req-to-test` use CT's AI test generation, as does the `ct_ai_generate_test` tool of the
-separately installed MCP server.
+`ct-req-to-test` use CT's AI test generation.
 
 - **Who runs it:** the service you or your administrator chose in CT's [ALIRA AI] preferences -
   LiteLLM, OpenAI, Azure OpenAI, Anthropic, or Google. This plugin neither provides nor selects it.
@@ -166,6 +129,6 @@ product itself go to
 
 ## License and trademarks
 
-This repository is licensed under the [MIT License](LICENSE). The license covers everything in this repository - the documentation, the Skill files, and the MCP server source. It does not cover CT itself: CT and DVERA are Suresoft Technologies products, and no product functionality or product licence is granted by this repository.
+This repository is licensed under the [MIT License](LICENSE). In this package the license covers the documentation and the Skill files. It does not cover CT itself: CT and DVERA are Suresoft Technologies products, and no product functionality or product licence is granted by this repository.
 
 GoogleTest is a trademark of Google LLC. This repository is not affiliated with, sponsored by, or endorsed by Google. Other product names may be trademarks of their respective owners.

@@ -161,6 +161,8 @@ Handle this differently per entry mode. Standalone does not reference `state.jso
 
 ## CT Functions (used by this skill)
 
+These are operations of the `ct_tool.py` command-line tool that ships with CT. Run each one as `ct_tool.py call <name> --json <payload>` with the CT Python resolved in Phase 0 of `ct-init-project`.
+
 - `ct_execute_test(projectName, executeAll)` — rerun all tests
 - `ct_get_test_results(projectName)` — fetch the new test results
 - `ct_get_coverage(projectName)` — fetch the new coverage
