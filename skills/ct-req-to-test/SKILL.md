@@ -71,6 +71,11 @@ Show the specification list to the user and wait for approval. Do not send an un
 
 ## Generate the CT AI test
 
+**Tell the user before the first AI generation in a session**, and call `ct_ai_generate_test` only after they agree:
+- CT sends the request to the AI service configured in CT ([ALIRA AI] preferences): LiteLLM, OpenAI, Azure OpenAI, Anthropic, or Google. That service can run on another machine or be a third-party cloud service.
+- What is sent: the target function's source code and related declarations (types, global variables, called functions), the approved specs when there are any, and, while the tests are corrected and improved, the generated test code, compiler messages, and coverage results.
+- DVERA cannot tell which service is configured. Ask the user to check it in CT if they are not sure, and do not continue if this code may not be sent there.
+
 Create the payload with a serializer-backed temporary file and call the installed CT tool.
 
 ```json

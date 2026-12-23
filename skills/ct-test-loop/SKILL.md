@@ -136,8 +136,8 @@ else:
 - `ct_get_coverage(projectName)` - retrieve coverage
 - `ct_generate_report(projectName, outputDir, formats?)` - generate reports (optional). `formats` accepts one or more of `pdf`, `html`, `xlsx`, `xls`, `docx`, `doc`, `pptx`, `ppt` (defaults to `["pdf"]`)
 - `ct_set_link_flags(projectName, linkFlags)` - modify link flags
-- `ct_set_compile_flags(projectName, compileFlags)` - modify compile flags
-- `ct_modify_toolchain(toolchainId, iniFilePath?)` - apply ini changes when correcting `toolchain_kind`. **After this call, do not call `ct_set_project_toolchain`**. An ini-only call does not require `confType` or `language`, and those parameters do not affect it.
+- `ct_set_compile_flags(projectName, compileFlags)` - modify compile flags for analysis preprocessing only; they do not reach the test build
+- `ct_modify_toolchain(toolchainId, confFilePath?, confType?, iniFilePath?)` - apply conf changes, or ini changes when correcting `toolchain_kind`. When sending `confFilePath`, also send `confType` as `"C"` or `"CPP"`. **After this call, do not call `ct_set_project_toolchain`**. An ini-only call does not require `confType` or `language`, and those parameters do not affect it.
 
 **ct_create_test target rule**: use the official target `untested_functions` for untested functions. Common aliases such as `untested` and `untested_function` are accepted when no function name matches.
 
@@ -155,7 +155,7 @@ else:
       - Full flow: `log/engine.log`
       Classification actions:
       - `undefined reference` -> add `-l` to `ct_set_link_flags`
-      - Project header missing -> add `-I` to `ct_set_compile_flags`
+      - Project header missing -> resolve it at the conf level: correct the conf, apply it with `ct_modify_toolchain(toolchainId, confFilePath, confType)` -> rerun `ct_analyze` -> rerun `ct_execute_test`. Do not use `ct_set_compile_flags`; its flags are not passed to the test build
       - **System header missing -> regress to Phase 3** (do not resolve it in Phase 5)
       - **C++11+ keyword errors such as `constexpr`, `nullptr`, or `char16_t` in system headers** -> `toolchain_kind` mismatch. Correct `toolchain_kind` in the ini to the matching host GCC version (Linux requires the `_64` suffix, for example `95_64`), then run `ct_modify_toolchain(toolchainId, iniFilePath)` -> rerun `ct_analyze` -> rerun `ct_execute_test`. Do not call `ct_set_project_toolchain`
       - **Build succeeded (`testrun.exe` exists and `link.log` is empty) but runtime execution does not start** -> treat it as a runtime failure, not a build failure. Do not apply link/include flag fixes. Use canonical diagnostic guidance from the installed CT/DVERA environment; if unavailable or the failure persists, stop and report the evidence to the user.
@@ -236,6 +236,11 @@ Proceed only after the user approves the specs.
 
 ### Step 5: Generate the Test
 
+**Tell the user before the first AI generation in a session**, and call `ct_ai_generate_test` only after they agree:
+- CT sends the request to the AI service configured in CT ([ALIRA AI] preferences): LiteLLM, OpenAI, Azure OpenAI, Anthropic, or Google. That service can run on another machine or be a third-party cloud service.
+- What is sent: the target function's source code and related declarations (types, global variables, called functions), the approved specs when there are any, and, while the tests are corrected and improved, the generated test code, compiler messages, and coverage results.
+- DVERA cannot tell which service is configured. Ask the user to check it in CT if they are not sure, and do not continue if this code may not be sent there.
+
 Call `ct_ai_generate_test` with the approved specs list and `signatureHash`.
 
 ```text
@@ -279,6 +284,11 @@ Remember the selected function's `signatureHash`.
 
 ### Step 3: Generate the AI Test
 
+**Tell the user before the first AI generation in a session**, and call `ct_ai_generate_test` only after they agree:
+- CT sends the request to the AI service configured in CT ([ALIRA AI] preferences): LiteLLM, OpenAI, Azure OpenAI, Anthropic, or Google. That service can run on another machine or be a third-party cloud service.
+- What is sent: the target function's source code and related declarations (types, global variables, called functions), the approved specs when there are any, and, while the tests are corrected and improved, the generated test code, compiler messages, and coverage results.
+- DVERA cannot tell which service is configured. Ask the user to check it in CT if they are not sure, and do not continue if this code may not be sent there.
+
 Call the CT built-in AI test generation function (`ct_ai_generate_test`). AI analyzes function source code and type information, generates code-based tests, and automatically corrects compile errors through its internal feedback loop.
 
 ```text
@@ -288,7 +298,7 @@ ct_ai_generate_test {
 }
 ```
 
-**Precondition**: the CT AI server must already be configured. If not, report the error to the user and stop.
+**Precondition**: an AI service must already be configured in CT. If not, report the error to the user and stop.
 
 ### Step 4: Report the Result
 
@@ -298,12 +308,13 @@ ct_ai_generate_test {
 - `message`: server message
 
 **Forbidden in AI code analysis mode**:
-- Do not ask for user confirmation when `totalCount == 1`. Confirm automatically
+- Do not ask the user to confirm the function choice when `totalCount == 1`. Select it automatically. This skips only the function choice, never the agreement to send code to the AI service
 - Do not write specs or ask the user to confirm specs. This mode runs without them
 
 **Standalone forbidden rules**:
-- Do not ask for user confirmation when `totalCount == 1`. Confirm automatically
+- Do not ask the user to confirm the function choice when `totalCount == 1`. Select it automatically. This skips only the function choice, never the agreement to send code to the AI service
 - Do not call `ct_ai_generate_test` without user confirmation for the specs in the requirements-based mode
+- Do not call `ct_ai_generate_test` before the user has been told where the code is sent and has agreed
 - Do not include the entire requirements document verbatim in the specs. Extract and summarize only the parts related to the target function
 - If coding context does not exist, state that explicitly and write the specs from the requirements document alone
 
@@ -319,7 +330,7 @@ ct_ai_generate_test {
 
 **Important: build errors vs test result errors must be distinguished**
 - `testRunSuccess == true` -> the build succeeded. Even if individual tests are `error` or `fail`, this is a **test execution result**. Do **not** analyze logs. Report the result and finish
-- `testRunSuccess == false` -> the build failed. Only in this case should you analyze logs and try fixes
+- `testRunSuccess == false` -> the build failed **or a pilot/runtime failure**. Only in this case should you analyze logs. Try fixes only when the logs show a compile or link error; handle a runtime failure as described in the feedback loop above
 
 **Note**: `ct_set_compile_flags` applies **only to analysis preprocessing** and is not passed to the test build command. Macros or types needed for the build must be resolved at the conf level or included in the preprocessing result.
 
