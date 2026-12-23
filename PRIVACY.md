@@ -61,9 +61,10 @@ third-party cloud service.
 
 The request contains the target function's source code and related declarations (types, global
 variables, called functions), the test specifications you approved, and, while the tests are
-corrected and improved, the generated test code, compiler messages, and coverage results. The service's own terms and privacy policy apply to that data.
-The Skills tell you this and ask for your agreement before the first use. If no AI service is
-configured, CT reports an error and generates nothing.
+corrected and improved, the generated test code, compiler messages, and coverage results.
+The service's own terms and privacy policy apply to that data. The Skills tell you this and ask
+for your agreement before the first use. If no AI service is configured, CT reports an error and
+generates nothing.
 
 ## Third parties
 

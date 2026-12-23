@@ -638,8 +638,11 @@ def _read_loop(stream, tools, ct_ready, builtin,
             error(rid, -32600, "Invalid Request: 'method' must be a string")
             continue
         params = req.get("params")
-        if not isinstance(params, dict):
+        if params is None:
             params = {}
+        elif not isinstance(params, dict):
+            error(rid, -32602, "Invalid params: 'params' must be an object")
+            continue
 
         if method == "initialize":
             payload = {

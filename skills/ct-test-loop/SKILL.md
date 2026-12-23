@@ -308,11 +308,11 @@ ct_ai_generate_test {
 - `message`: server message
 
 **Forbidden in AI code analysis mode**:
-- Do not ask for user confirmation when `totalCount == 1`. Confirm automatically
+- Do not ask the user to confirm the function choice when `totalCount == 1`. Select it automatically. This skips only the function choice, never the agreement to send code to the AI service
 - Do not write specs or ask the user to confirm specs. This mode runs without them
 
 **Standalone forbidden rules**:
-- Do not ask for user confirmation when `totalCount == 1`. Confirm automatically
+- Do not ask the user to confirm the function choice when `totalCount == 1`. Select it automatically. This skips only the function choice, never the agreement to send code to the AI service
 - Do not call `ct_ai_generate_test` without user confirmation for the specs in the requirements-based mode
 - Do not call `ct_ai_generate_test` before the user has been told where the code is sent and has agreed
 - Do not include the entire requirements document verbatim in the specs. Extract and summarize only the parts related to the target function
@@ -330,7 +330,7 @@ ct_ai_generate_test {
 
 **Important: build errors vs test result errors must be distinguished**
 - `testRunSuccess == true` -> the build succeeded. Even if individual tests are `error` or `fail`, this is a **test execution result**. Do **not** analyze logs. Report the result and finish
-- `testRunSuccess == false` -> the build failed. Only in this case should you analyze logs and try fixes
+- `testRunSuccess == false` -> the build failed **or a pilot/runtime failure**. Only in this case should you analyze logs. Try fixes only when the logs show a compile or link error; handle a runtime failure as described in the feedback loop above
 
 **Note**: `ct_set_compile_flags` applies **only to analysis preprocessing** and is not passed to the test build command. Macros or types needed for the build must be resolved at the conf level or included in the preprocessing result.
 

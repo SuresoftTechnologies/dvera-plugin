@@ -224,8 +224,8 @@ generation.
   variables, called functions), the test specifications you approved, and, while the tests are
   corrected and improved, the generated test code, compiler messages, and coverage results.
 
-The Skills tell you this and ask before the first use. The coding agent you use sends its own conversation to its AI provider, as
-described in [PRIVACY.md](PRIVACY.md).
+The Skills tell you this and ask before the first use. The coding agent you use sends its own
+conversation to its AI provider, as described in [PRIVACY.md](PRIVACY.md).
 
 The full policy is in [PRIVACY.md](PRIVACY.md). Questions about data handling in the CT
 product itself go to

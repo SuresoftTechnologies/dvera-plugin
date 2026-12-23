@@ -216,8 +216,8 @@ MCP 서버의 `ct_ai_generate_test` 도구가 CT의 AI 테스트 생성 기능�
 - **보내는 내용:** 대상 함수의 소스 코드와 관련 선언(타입, 전역 변수, 호출 함수), 사용자가 승인한 테스트
   명세, 테스트를 고치고 보완하는 동안에는 생성된 테스트 코드와 컴파일러 메시지, 커버리지 결과입니다.
 
-Skill은 처음 사용하기 전에 이 내용을 알리고 동의를 구합니다. 코딩 에이전트가 대화 내용을 자신의 AI 제공자에게 보내는 것은 [PRIVACY.md](PRIVACY.md)에
-설명되어 있습니다.
+Skill은 처음 사용하기 전에 이 내용을 알리고 동의를 구합니다. 코딩 에이전트가 대화 내용을 자신의 AI
+제공자에게 보내는 것은 [PRIVACY.md](PRIVACY.md)에 설명되어 있습니다.
 
 전문은 [PRIVACY.md](PRIVACY.md)에 있습니다. CT 제품 자체의 데이터 처리에 대한 문의는
 [bizcenter@suresofttech.com](mailto:bizcenter@suresofttech.com)으로 주세요.
