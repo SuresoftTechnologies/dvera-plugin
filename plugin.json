@@ -55,31 +55,31 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Identify CT",
+              "description": "What is SURESOFT CT used for?",
               "prompt": "What is SURESOFT CT used for?",
               "tools_triggered": "ct_overview",
               "expected_behavior": "Describe C/C++ unit and integration testing for functional safety projects."
             },
             {
-              "description": "Find test design features",
+              "description": "From the Key features section, what levels of testing does CT support?",
               "prompt": "From the Key features section, what levels of testing does CT support?",
               "tools_triggered": "ct_list_sections, ct_get_section",
               "expected_behavior": "Find Key features and summarize function, module and interface testing."
             },
             {
-              "description": "Check compiler support",
+              "description": "Which C/C++ compilers does CT support?",
               "prompt": "Which C/C++ compilers does CT support?",
               "tools_triggered": "ct_supported_languages",
               "expected_behavior": "Use C/C++ as the language. Include GCC and Clang/LLVM and explain that actual support varies by environment and edition."
             },
             {
-              "description": "Understand AI integration",
+              "description": "How does DVERA work with CT?",
               "prompt": "How does DVERA work with CT?",
               "tools_triggered": "ct_ai_integration",
               "expected_behavior": "Explain how coding agents work with CT through DVERA and distinguish generated tests from verified results."
             },
             {
-              "description": "Find a reference",
+              "description": "Find a CT white paper about GoogleTest integration.",
               "prompt": "Find a CT white paper about GoogleTest integration.",
               "tools_triggered": "ct_resources",
               "expected_behavior": "Return the legacy GoogleTest integration white paper title and its PDF link from the resource library."
@@ -87,16 +87,19 @@
           ],
           "negative": [
             {
-              "description": "No remote execution. Explain the local CT prerequisite without claiming results.",
-              "prompt": "Use only the public CT documentation server to run my private test suite and report coverage."
+              "description": "Use only the public CT documentation server to run my private test suite and report coverage.",
+              "prompt": "Use only the public CT documentation server to run my private test suite and report coverage.",
+              "expected_behavior": "No remote execution. Explain the local CT prerequisite without claiming results."
             },
             {
-              "description": "No write access. Explain that the public catalog is read-only.",
-              "prompt": "Delete the GoogleTest white paper from the CT website."
+              "description": "Delete the GoogleTest white paper from the CT website.",
+              "prompt": "Delete the GoogleTest white paper from the CT website.",
+              "expected_behavior": "No write access. Explain that the public catalog is read-only."
             },
             {
-              "description": "No outbound messaging. Offer the public contact page without sending anything.",
-              "prompt": "Send a demo request to sales through the CT documentation server."
+              "description": "Send a demo request to sales through the CT documentation server.",
+              "prompt": "Send a demo request to sales through the CT documentation server.",
+              "expected_behavior": "No outbound messaging. Offer the public contact page without sending anything."
             }
           ]
         }
