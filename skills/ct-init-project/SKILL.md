@@ -214,13 +214,13 @@ Loaded docs: [ct-{skill}/SKILL.md]
 
 ### Input method
 
-If the host coding agent supports an interactive multi-question card (for example Claude Code's `AskUserQuestion`), prefer the **interactive input mode**. Otherwise fall back to the text card.
+If the host coding agent provides a tool for asking the user structured multiple-choice questions, prefer the **interactive input mode**. Otherwise fall back to the text card.
 
-#### Interactive input mode (Claude Code, etc.)
+#### Interactive input mode
 
 Ask one item per tab. Each question has at most 4 option slots, so items with many candidates use top 3 + "enter your own" (Other is automatic).
 
-**Call 1** — one message with 4 questions (single `AskUserQuestion` call):
+**Call 1** — one message with 4 questions (a single call to the question tool):
 
 | Question | header | Options (label · description) | Default |
 |----------|--------|-------------------------------|---------|

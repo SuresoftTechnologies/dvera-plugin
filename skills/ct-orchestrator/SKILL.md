@@ -83,7 +83,7 @@ Post-hook: ct-kb-update    Collect observation records (best-effort, not a regul
 ### Product Guidance
 
 - Load diagnostic guidance only after the first failure or when a phase skill explicitly requires it
-- Treat installed product guidance as canonical when it differs from this public workflow
+- If the installed CT documentation differs from this Skill, tell the user what differs and ask which to follow
 
 ### state.json Rules
 

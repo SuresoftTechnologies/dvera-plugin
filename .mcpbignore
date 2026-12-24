@@ -23,3 +23,5 @@ build/
 uv.lock
 *.py[cod]
 *.mcpb
+mcp.json
+OPENAI-REVIEW.md

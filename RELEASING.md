@@ -191,3 +191,17 @@ uv run --directory out scripts/dvera-mcp.py
 Send it an `initialize` request on stdin. With CT installed it reports the
 tools the installed CT declares; without CT it reports only
 `dvera_check_environment` and stays connected rather than failing.
+
+## OpenAI directory ZIP
+
+Use the CT2612-91-openai-remote branch. From the repository root, run the following
+after committing changes. The archive uses the committed tree, including the CT
+documentation server configuration. Keep the local MCP bundle separate.
+
+```sh
+git -c core.autocrlf=false archive --format=zip --output=../dvera-openai-0.1.6-remote-review.zip HEAD plugin.json mcp.json LICENSE assets/logo.png 'skills/*/SKILL.md'
+```
+
+See OPENAI-REVIEW.md for recording instructions. Add the reviewer-accessible
+video link in Review details before requesting review. Check that the dashboard
+shows the eight read-only tools and all eight cases from plugin.json.
